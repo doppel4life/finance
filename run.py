@@ -12,7 +12,7 @@ L_prix = df_close.to_numpy()
 print(len(L_prix))
 
 #frais de courtage
-c = 0.005
+c = 0.000
 
 #Taux de prélèvemenst sociaux 
 Tx_ps = 0.0172 
