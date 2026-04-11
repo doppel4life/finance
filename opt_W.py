@@ -1,10 +1,9 @@
 import numpy as np
-import polars as pl
 from scipy.optimize import minimize
 
 import port_stats as ps
 
-target_annual_ret = 0.12
+target_annual_ret = 0.10
 target_daily_ret = np.exp( np.log(1+target_annual_ret)/252) - 1
     
 constraints = [{'type': 'eq', 'fun': lambda w: np.sum(w) - 1},
