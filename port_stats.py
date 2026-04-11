@@ -19,12 +19,6 @@ def make_lazy_df(source_df_path : str, tickers : list) :
     except Exception as err :
         return err
 
-def make_return_df (ldf_price : pl.LazyFrame) -> pl.LazyFrame :
-    return  ldf_price.select([
-        (pl.col(t) / pl.col(t).shift(1) - 1).alias(t) 
-        for t in tickers
-    ]).drop_nulls()
-    
 def cov_matrix (ldf : pl.LazyFrame , tickers : list):
     return np.cov(ldf.select(tickers).collect().to_numpy(), rowvar=False)
 

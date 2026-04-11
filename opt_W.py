@@ -3,11 +3,11 @@ from scipy.optimize import minimize
 
 import port_stats as ps
 
-target_annual_ret = 0.10
+target_annual_ret = 0.08
 target_daily_ret = np.exp( np.log(1+target_annual_ret)/252) - 1
     
 constraints = [{'type': 'eq', 'fun': lambda w: np.sum(w) - 1},
-{'type' : 'eq', 'fun' : lambda w: np.dot(w, ps.ldf_rets_mean) - target_daily_ret }]
+{'type' : 'ineq', 'fun' : lambda w: np.dot(w, ps.ldf_rets_mean) - target_daily_ret }]
 
 bounds = tuple((0, 1) for _ in range(len(ps.tickers)))
 
