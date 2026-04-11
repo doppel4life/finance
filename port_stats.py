@@ -1,10 +1,9 @@
 import os
 import numpy as np
-from pandas.core.construction import range_to_ndarray
 import polars as pl
 
 tickers = ["ESE.PA", "PANX.PA", "LVC.PA"]
-weights = [0.5, 0.35, 0.15]
+weights = np.array([0.5, 0.35, 0.15])
 
 source_df_dir = os.path.join(os.getcwd(), "Tickers_price_datframes")
 source_df_file = "2026-04-05_tickers_price_df.parquet"
@@ -29,18 +28,24 @@ def make_return_df (ldf_price : pl.LazyFrame) -> pl.LazyFrame :
 def cov_matrix (ldf : pl.LazyFrame , tickers : list):
     return np.cov(ldf.select(tickers).collect().to_numpy(), rowvar=False)
 
-def port_var (ldf : pl.LazyFrame, tickers : list, weights : list) -> float :
-        Arr_w = np.asarray(weights)
-        Arr_w_T = np.transpose(Arr_w)
-        cov = cov_matrix(ldf, tickers)
-        return np.dot(Arr_w_T, np.dot(cov, Arr_w))
+def port_var (weights : np.ndarray, 
+    cov : np.ndarray) -> float :
+
+        W_T = np.transpose(weights)
+        return np.dot(W_T, np.dot(cov, weights))
     
 try :
     ldf_price = make_lazy_df(source_df_path, tickers)
-    ldf_rendements = make_return_df(ldf_price)
-    Var_PF = port_var(ldf_rendements, tickers, weights)
+    ldf_rets = ldf_price.select([(pl.col(t) / pl.col(t).shift(1) - 1).alias(t) for t in tickers ]).drop_nulls()
+
+    ldf_rets_mean = ldf_rets.mean().collect().to_numpy().flatten()
+    
+    cov = cov_matrix(ldf_rets, tickers)
+
+    var = port_var(weights, cov)
+
 except Exception as err :
-    Var_PF = err
+    print(err)
 
 if __name__ == "__main__" :
-    print(f"Variance calculée : {Var_PF}")
+    print(ldf_rets_mean)
