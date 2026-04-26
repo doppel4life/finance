@@ -1,6 +1,5 @@
 import os
 import yfinance as yf
-import pandas as pd
 
 from datetime import date
 
@@ -11,7 +10,8 @@ tickers_growth = ["PANX.PA", "PUW.PA", "UST.PA"]
 tickers_div = ["PTSE.PA", "PAEEM.PA", "PX1.PA", "MSE.PA", "EESM.PA", "MVAL.PA"]
 tickers_lever = ["LVC.PA", "CL2.PA", "SHC.PA"]
 
-price_df_repo = os.path.join(os.getcwd(), "Tickers_price_datframes")
+parent_repo = os.path.abspath(os.path.join(os.getcwd(), os.pardir))
+price_df_repo = os.path.join(parent_repo, "Tickers_price_datframes")
 os.makedirs(price_df_repo, exist_ok=True)
 
 price_df_file = os.path.join(price_df_repo, f"{date.today()}_tickers_price_df.parquet")
