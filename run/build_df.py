@@ -3,7 +3,7 @@ import yfinance as yf
 
 from datetime import date
 
-period = "1y"
+period = "5y"
 
 tickers_core = ["ESE.PA","PTP5.PA","CW8.PA","EWLD.PA"]
 tickers_growth = ["PANX.PA", "PUW.PA", "UST.PA"]

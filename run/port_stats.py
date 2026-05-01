@@ -8,7 +8,7 @@ weights = np.array([1/len(tickers) for i in range(len(tickers))])
 
 parent_repo = os.path.abspath(os.path.join(os.getcwd(), os.pardir))
 source_df_dir = os.path.join(parent_repo, "Tickers_price_datframes")
-source_df_file = "2026-04-26_tickers_price_df.parquet"
+source_df_file = "2026-05-01_tickers_price_df.parquet"
 source_df_path = os.path.join(source_df_dir, source_df_file)
 
 def make_lazy_df(source_df_path : str, tickers : list) :
@@ -37,6 +37,12 @@ def annual_risk (weights: np.ndarray,
     annual_val_at_risk = (z_score * p_stdv * np.sqrt(252)) - (p_ret * 252)
 
     return annual_val_at_risk
+
+def port_ret (weights : np.ndarray, mean_rets : np.ndarray) -> float :
+    return np.dot(weights, mean_rets)
+
+def neg_port_ret (weights : np.ndarray, mean_rets : np.ndarray) -> float :
+    return -port_ret(weights, mean_rets)
     
 ldf_price = make_lazy_df(source_df_path, tickers).with_columns(pl.all().forward_fill())
 ldf_rets_ar = ldf_price.select([((pl.col(t) / pl.col(t).shift(1)) - 1).alias(t)
