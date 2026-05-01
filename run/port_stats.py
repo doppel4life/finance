@@ -39,14 +39,14 @@ def annual_risk (weights: np.ndarray,
     return annual_val_at_risk
     
 ldf_price = make_lazy_df(source_df_path, tickers).with_columns(pl.all().forward_fill())
-ldf_rets = ldf_price.select([((pl.col(t) / pl.col(t).shift(1)) - 1).alias(t)
+ldf_rets_ar = ldf_price.select([((pl.col(t) / pl.col(t).shift(1)) - 1).alias(t)
     for t in tickers ]).with_columns(pl.all().fill_null(0.0)).slice(1)
 
-ldf_rets_mean = ldf_rets.mean().collect().to_numpy().flatten()
+ldf_rets_mean_ar = ldf_rets_ar.mean().collect().to_numpy().flatten()
 
-cov = cov_matrix(ldf_rets, tickers)
+cov = cov_matrix(ldf_rets_ar, tickers)
 
 var = port_var(weights, cov)
 
 if __name__ == "__main__" :
-    print(ldf_rets_mean)
+    print(ldf_rets_mean_ar)

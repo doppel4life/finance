@@ -9,7 +9,7 @@ target_daily_ret = np.exp( np.log(1+target_annual_ret)/252) - 1
 def calc_weights(target_daily_ret : float ) :
 
     constraints = [{'type': 'eq', 'fun': lambda w: np.sum(w) - 1},
-    {'type' : 'ineq', 'fun' : lambda w: np.dot(w, ps.ldf_rets_mean) - target_daily_ret }]
+    {'type' : 'ineq', 'fun' : lambda w: np.dot(w, ps.ldf_rets_mean_ar) - target_daily_ret }]
 
     bounds = tuple((0, 1) for _ in range(len(ps.tickers)))
 
@@ -25,7 +25,7 @@ def calc_weights(target_daily_ret : float ) :
     
 try :
     opt_weights = calc_weights(target_daily_ret)
-    risk = ps.annual_risk(opt_weights.x, ps.cov, ps.ldf_rets_mean)
+    risk = ps.annual_risk(opt_weights.x, ps.cov, ps.ldf_rets_mean_ar)
     print(f"Optimal weights = {opt_weights.x}\n")
     print(f"Minimal var = {opt_weights.fun}\n")
     print(f"Annual value at risk = {risk}")
